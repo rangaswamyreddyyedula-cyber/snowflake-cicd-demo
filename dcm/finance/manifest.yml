@@ -1,0 +1,34 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: DCM_DEV
+
+targets:
+  DCM_DEV:
+    account_identifier: <ORG>-<ACCOUNT>
+    project_name: DCM_ADMIN.PROJECTS.FINANCE_DEV
+    project_owner: DCM_DEV_DEVELOPER
+    templating_config: DEV
+  DCM_CI:
+    account_identifier: <ORG>-<ACCOUNT>
+    project_name: DCM_ADMIN.PROJECTS.FINANCE_CI
+    project_owner: DCM_DEV_DEVELOPER
+    templating_config: CI
+  DCM_UAT:
+    account_identifier: <ORG>-<ACCOUNT>
+    project_name: DCM_ADMIN.PROJECTS.FINANCE_UAT
+    project_owner: DCM_UAT_DEPLOYER
+    templating_config: UAT
+
+templating:
+  defaults:
+    domain: "FINANCE"
+    retention_days: 1
+  configurations:
+    DEV:
+      env_suffix: "_DEV"
+    CI:
+      env_suffix: "_DEV"
+      domain: "FINANCE_CI"        # separate schema BUSINESS_DEV.FINANCE_CI
+    UAT:
+      env_suffix: "_UAT"
+      retention_days: 7
